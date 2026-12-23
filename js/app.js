@@ -18,7 +18,7 @@ import { backgroundTool } from './tools/background.js';
 import { estimateDepth } from './ai/depth.js';
 import { detectFaces } from './ai/faces.js';
 
-export const VERSION = '0.5.1';
+export const VERSION = '0.5.2';
 const SCREENS = ['home', 'editor'];
 const COMPARE_SIDE = 2048;
 const $ = (sel, root = document) => root.querySelector(sel);

@@ -1,6 +1,6 @@
 // Çevrimdışı çalışma: uygulama dosyalarını önbelleğe alır. Yeni sürüm
 // yayınlarken VERSION değerini artırın; kullanıcıya "Yenile" seçeneği çıkar.
-const VERSION = 'zeko-foto-v0.5.1';
+const VERSION = 'zeko-foto-v0.5.2';
 
 // Yapay zekâ çalıştırıcısı, modeller ve yazı tipleri büyük olduğu için
 // kurulumda değil, ilk kullanımda önbelleğe alınır ve uygulama sürümü değişince
@@ -65,7 +65,11 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== AI_CACHE).map((k) => caches.delete(k))))
+      // Aynı adresteki (zvatan.github.io) diğer uygulamaların önbellekleri ortak depoda durur: yalnızca
+      // bu uygulamanın eski sürümleri silinir.
+      .then((keys) =>
+        Promise.all(keys.filter((k) => k.startsWith('zeko-foto-') && k !== VERSION && k !== AI_CACHE).map((k) => caches.delete(k))),
+      )
       .then(() => self.clients.claim()),
   );
 });
